@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { Redirect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -139,7 +140,11 @@ function LoginContent() {
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled">
           <View style={styles.brand}>
-            <View style={styles.brandMark}><Text style={styles.brandMarkText}>U</Text></View>
+            <Image
+              source={require('@/assets/images/splash-icon.png')}
+              style={styles.brandLogo}
+              contentFit="contain"
+            />
             <Text style={styles.brandName}>UPSHOP</Text>
             <Text style={styles.brandCaption}>BUSINESS MOBILE</Text>
           </View>
@@ -513,6 +518,12 @@ const createStyles = (palette: AppPalette) => StyleSheet.create({
     gap: 16,
   },
   brand: { alignItems: 'center', gap: 4, marginBottom: 4 },
+  brandLogo: {
+    width: 68,
+    height: 68,
+    borderRadius: 18,
+    marginBottom: 4,
+  },
   brandMark: {
     width: 58,
     height: 58,
